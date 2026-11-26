@@ -6,14 +6,15 @@ import ProductCard from "@/components/product-card";
 
 export const revalidate = 60;
 
-export default async function CategoryPage({
-  params,
-}: {
-  params: { locale: string; slug: string };
-}) {
+export default async function CategoryPage(
+  props: {
+    params: Promise<{ locale: string; slug: string }>;
+  }
+) {
+  const params = await props.params;
   const locale: Locale = isLocale(params.locale) ? params.locale : defaultLocale;
   const t = getDict(locale);
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data: category } = await supabase
     .from("categories")

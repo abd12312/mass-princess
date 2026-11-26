@@ -2,15 +2,16 @@ import Link from "next/link";
 import { getDict, isLocale, defaultLocale, type Locale } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
 
-export default async function OrderSuccessPage({
-  params,
-}: {
-  params: { locale: string; id: string };
-}) {
+export default async function OrderSuccessPage(
+  props: {
+    params: Promise<{ locale: string; id: string }>;
+  }
+) {
+  const params = await props.params;
   const locale: Locale = isLocale(params.locale) ? params.locale : defaultLocale;
   const t = getDict(locale);
   // Anonymous users can't read orders back (RLS) — that's fine, we just show the confirmation.
-  createClient();
+  await createClient();
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-20 text-center">

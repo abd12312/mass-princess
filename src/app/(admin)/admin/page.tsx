@@ -12,7 +12,7 @@ const statusLabels: Record<string, string> = {
 };
 
 export default async function AdminDashboard() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const [{ count: productCount }, { count: orderCount }, { data: newOrders }, { data: recent }] =
     await Promise.all([
       supabase.from("products").select("*", { count: "exact", head: true }),

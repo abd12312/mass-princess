@@ -8,14 +8,15 @@ import { parseShades, stripShadesLine } from "@/lib/shades";
 
 export const revalidate = 60;
 
-export default async function ProductPage({
-  params,
-}: {
-  params: { locale: string; slug: string };
-}) {
+export default async function ProductPage(
+  props: {
+    params: Promise<{ locale: string; slug: string }>;
+  }
+) {
+  const params = await props.params;
   const locale: Locale = isLocale(params.locale) ? params.locale : defaultLocale;
   const t = getDict(locale);
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const { data: product } = await supabase
     .from("products")

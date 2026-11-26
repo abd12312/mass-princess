@@ -1,10 +1,11 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, use } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Order, OrderStatus } from "@/lib/types";
 import { statusLabels, statusColors, paymentLabels } from "@/lib/order-status";
 
-export default function AdminOrderDetail({ params }: { params: { id: string } }) {
+export default function AdminOrderDetail(props: { params: Promise<{ id: string }> }) {
+  const params = use(props.params);
   const supabase = createClient();
   const [order, setOrder] = useState<Order | null>(null);
 

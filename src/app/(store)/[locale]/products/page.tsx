@@ -5,16 +5,17 @@ import ProductCard from "@/components/product-card";
 
 export const revalidate = 60;
 
-export default async function ProductsPage({
-  params,
-  searchParams,
-}: {
-  params: { locale: string };
-  searchParams: { q?: string };
-}) {
+export default async function ProductsPage(
+  props: {
+    params: Promise<{ locale: string }>;
+    searchParams: Promise<{ q?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const locale: Locale = isLocale(params.locale) ? params.locale : defaultLocale;
   const t = getDict(locale);
-  const supabase = createClient();
+  const supabase = await createClient();
 
   let query = supabase
     .from("products")

@@ -12,16 +12,21 @@ export const metadata: Metadata = {
   description: "Mass Princess online store — متجر ماس برنسيس",
 };
 
-export default async function StoreLayout({
-  children,
-  params,
-}: {
-  children: React.ReactNode;
-  params: { locale: string };
-}) {
+export default async function StoreLayout(
+  props: {
+    children: React.ReactNode;
+    params: Promise<{ locale: string }>;
+  }
+) {
+  const params = await props.params;
+
+  const {
+    children
+  } = props;
+
   const locale: Locale = isLocale(params.locale) ? params.locale : defaultLocale;
   const t = getDict(locale);
-  const supabase = createClient();
+  const supabase = await createClient();
   const [{ data: cats }, { data: settingsRow }] = await Promise.all([
     supabase.from("categories").select("*").order("sort"),
     supabase.from("settings").select("value").eq("key", "store").single(),

@@ -6,10 +6,11 @@ import ProductCard from "@/components/product-card";
 
 export const revalidate = 60;
 
-export default async function HomePage({ params }: { params: { locale: string } }) {
+export default async function HomePage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   const locale: Locale = isLocale(params.locale) ? params.locale : defaultLocale;
   const t = getDict(locale);
-  const supabase = createClient();
+  const supabase = await createClient();
 
   const [{ data: featured }, { data: latest }, { data: cats }, { data: budget }] =
     await Promise.all([

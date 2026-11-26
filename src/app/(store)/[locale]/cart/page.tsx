@@ -3,10 +3,11 @@ import { createClient } from "@/lib/supabase/server";
 import { DEFAULT_SETTINGS, type StoreSettings } from "@/lib/types";
 import CartView from "@/components/cart-view";
 
-export default async function CartPage({ params }: { params: { locale: string } }) {
+export default async function CartPage(props: { params: Promise<{ locale: string }> }) {
+  const params = await props.params;
   const locale: Locale = isLocale(params.locale) ? params.locale : defaultLocale;
   const t = getDict(locale);
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data } = await supabase.from("settings").select("value").eq("key", "store").single();
   const settings: StoreSettings = { ...DEFAULT_SETTINGS, ...(data?.value ?? {}) };
   return <CartView locale={locale} t={t} settings={settings} />;
